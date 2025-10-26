@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Orders - LOOTINGSPOT</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f6f8ff;
+  margin: 0;
+  padding: 20px;
+}
+h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: auto;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background: #ff6600;
+  color: white;
+}
+button {
+  background: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto;
+}
+button:hover {
+  background: #cc5200;
+}
+</style>
+</head>
+<body>
+
+<h2>📋 Customer Orders</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Product</th>
+<th>Color</th>
+<th>Size</th>
+<th>Price</th>
+<th>Phone</th>
+<th>Email</th>
+<th>Address</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="ordersBody"></tbody>
+</table>
+
+<button onclick="clearOrders()">🗑 Clear All Orders</button>
+
+<script>
+// 🔒 Password protection
+const password = prompt("🔐 Enter admin password to view orders:");
+if (password !== "lootingspot@20006") {
+  document.body.innerHTML = "<h2 style='text-align:center;color:red;margin-top:50px;'>❌ Access Denied</h2>";
+  throw new Error("Access denied");
+}
+
+const ordersBody = document.getElementById("ordersBody");
+
+// Load orders from localStorage
+function loadOrders() {
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+  ordersBody.innerHTML = "";
+  orders.forEach(o => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${o.name}</td>
+      <td>${o.product}</td>
+      <td>${o.color}</td>
+      <td>${o.size}</td>
+      <td>₹${o.price}</td>
+      <td>${o.phone}</td>
+      <td>${o.email}</td>
+      <td>${o.address}</td>
+      <td>${o.date}</td>
+    `;
+    ordersBody.appendChild(tr);
+  });
+}
+
+// Clear all orders
+function clearOrders() {
+  if(confirm("Are you sure you want to clear all orders?")){
+    localStorage.removeItem("orders");
+    loadOrders();
+  }
+}
+
+loadOrders();
+</script>
+</body>
+</html>
